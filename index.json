@@ -4275,8 +4275,35 @@
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.1.0",
+      "latest": "1.1.1",
       "versions": [
+        {
+          "version": "1.1.1",
+          "path": "plugins/tasks/sunoapi/1.1.1/plugin.js",
+          "sha256": "b79758bd24d147f8b08b864edd726d0b2a141c2106945df64a80784e360000b8",
+          "minApiVersion": 1,
+          "kind": "task",
+          "readme": {
+            "path": "plugins/tasks/sunoapi/README.md",
+            "sha256": "95b761d6c899295802e0077bab9ed69cf479c6a4c257f48eb45e352ad5340de8",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/sunoapi/README.zh-CN.md",
+                "sha256": "1574d91cb22c8507d4ad8642fa360ac532018e80d1d51938abdd7a4f6aac18a5"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/sunoapi/1.1.1/CHANGELOG.md",
+            "sha256": "63fbc0ba69f63f98b9c14836a1c6d19518bfdb1cea1fff27ff0aaa813f1cc26f",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/sunoapi/1.1.1/CHANGELOG.zh-CN.md",
+                "sha256": "69ff5e026bf069056ec32e94624586172a5fc265681d48b0c63d0487440e16b4"
+              }
+            }
+          }
+        },
         {
           "version": "1.1.0",
           "path": "plugins/tasks/sunoapi/1.1.0/plugin.js",
@@ -4285,11 +4312,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/sunoapi/README.md",
-            "sha256": "760efa7346143824046cd0ebb0eb5b963b25b8f267bba19f6ecb80dde93de13e",
+            "sha256": "95b761d6c899295802e0077bab9ed69cf479c6a4c257f48eb45e352ad5340de8",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/sunoapi/README.zh-CN.md",
-                "sha256": "f6ba41a8204ea71b545525b42d48887710e0f49def7f75c49b94584b6d6599a6"
+                "sha256": "1574d91cb22c8507d4ad8642fa360ac532018e80d1d51938abdd7a4f6aac18a5"
               }
             }
           },
@@ -4312,11 +4339,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/sunoapi/README.md",
-            "sha256": "760efa7346143824046cd0ebb0eb5b963b25b8f267bba19f6ecb80dde93de13e",
+            "sha256": "95b761d6c899295802e0077bab9ed69cf479c6a4c257f48eb45e352ad5340de8",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/sunoapi/README.zh-CN.md",
-                "sha256": "f6ba41a8204ea71b545525b42d48887710e0f49def7f75c49b94584b6d6599a6"
+                "sha256": "1574d91cb22c8507d4ad8642fa360ac532018e80d1d51938abdd7a4f6aac18a5"
               }
             }
           }
@@ -4329,11 +4356,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/sunoapi/README.md",
-            "sha256": "760efa7346143824046cd0ebb0eb5b963b25b8f267bba19f6ecb80dde93de13e",
+            "sha256": "95b761d6c899295802e0077bab9ed69cf479c6a4c257f48eb45e352ad5340de8",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/sunoapi/README.zh-CN.md",
-                "sha256": "f6ba41a8204ea71b545525b42d48887710e0f49def7f75c49b94584b6d6599a6"
+                "sha256": "1574d91cb22c8507d4ad8642fa360ac532018e80d1d51938abdd7a4f6aac18a5"
               }
             }
           }
@@ -4346,11 +4373,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/sunoapi/README.md",
-            "sha256": "760efa7346143824046cd0ebb0eb5b963b25b8f267bba19f6ecb80dde93de13e",
+            "sha256": "95b761d6c899295802e0077bab9ed69cf479c6a4c257f48eb45e352ad5340de8",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/sunoapi/README.zh-CN.md",
-                "sha256": "f6ba41a8204ea71b545525b42d48887710e0f49def7f75c49b94584b6d6599a6"
+                "sha256": "1574d91cb22c8507d4ad8642fa360ac532018e80d1d51938abdd7a4f6aac18a5"
               }
             }
           }
@@ -4363,11 +4390,11 @@
           "kind": "task",
           "readme": {
             "path": "plugins/tasks/sunoapi/README.md",
-            "sha256": "760efa7346143824046cd0ebb0eb5b963b25b8f267bba19f6ecb80dde93de13e",
+            "sha256": "95b761d6c899295802e0077bab9ed69cf479c6a4c257f48eb45e352ad5340de8",
             "translations": {
               "zh-CN": {
                 "path": "plugins/tasks/sunoapi/README.zh-CN.md",
-                "sha256": "f6ba41a8204ea71b545525b42d48887710e0f49def7f75c49b94584b6d6599a6"
+                "sha256": "1574d91cb22c8507d4ad8642fa360ac532018e80d1d51938abdd7a4f6aac18a5"
               }
             }
           }

@@ -20,8 +20,7 @@ locale: zh-CN
 | `POST /suno/submit/lyrics` | 根据提示词生成歌词。 | `suno_lyrics` |
 | `POST /v1/responses` | 通过 Responses API 生成歌曲或歌词，支持流式、同步等待和后台三种调用方式。输入的文字会作为歌曲描述或歌词提示词。 | `suno_music`、`suno_lyrics` |
 
-客户端轮询 `GET /suno/fetch/{task_id}` 查询单个任务，查询多个任务时发送 `POST /suno/fetch`，请求体为 `{"ids": [...]}`。
-Responses 的结果里带有歌词，以及网关提供的每首歌的音频链接。
+客户端可通过 `GET /suno/fetch/{task_id}` 查询单个任务，也可通过 `POST /suno/fetch` 并发送 `{"ids": [...]}` 批量查询。单任务完成后，插件会将 Suno 返回的音频、封面和视频链接替换为网关签名链接，并识别 `clipId` 和 `cld2*Url` 字段。Responses 完成后会返回歌词及每首歌的网关音频链接。
 
 ## 计费
 
