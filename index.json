@@ -4275,8 +4275,35 @@
       "task": true,
       "provider": false,
       "transform": false,
-      "latest": "1.1.1",
+      "latest": "1.1.2",
       "versions": [
+        {
+          "version": "1.1.2",
+          "path": "plugins/tasks/sunoapi/1.1.2/plugin.js",
+          "sha256": "53144f3bc4ff746eb150c34d050f706330146bafe46b2496c08860a004c0bdf6",
+          "minApiVersion": 1,
+          "kind": "task",
+          "readme": {
+            "path": "plugins/tasks/sunoapi/README.md",
+            "sha256": "95b761d6c899295802e0077bab9ed69cf479c6a4c257f48eb45e352ad5340de8",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/sunoapi/README.zh-CN.md",
+                "sha256": "1574d91cb22c8507d4ad8642fa360ac532018e80d1d51938abdd7a4f6aac18a5"
+              }
+            }
+          },
+          "changelog": {
+            "path": "plugins/tasks/sunoapi/1.1.2/CHANGELOG.md",
+            "sha256": "e2c8af3dc59d0b7a0365ea0f14562317da3ac0ac01b1673a3d896aacdddf2fb5",
+            "translations": {
+              "zh-CN": {
+                "path": "plugins/tasks/sunoapi/1.1.2/CHANGELOG.zh-CN.md",
+                "sha256": "f4cf0f68150a2c46e5254b959651a5b9359f1466e4082ff247b61d25123e3441"
+              }
+            }
+          }
+        },
         {
           "version": "1.1.1",
           "path": "plugins/tasks/sunoapi/1.1.1/plugin.js",
