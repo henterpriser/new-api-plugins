@@ -21,8 +21,7 @@ Generates songs and lyrics through a [SunoAPI](https://github.com/Suno-API/Suno-
 | `POST /suno/submit/lyrics` | Generates lyrics from a prompt. | `suno_lyrics` |
 | `POST /v1/responses` | Generates songs or lyrics through the Responses API, as a stream, a blocking call or a background call. The input text becomes the song description or the lyrics prompt. | `suno_music`, `suno_lyrics` |
 
-Clients poll `GET /suno/fetch/{task_id}` for one task, or send `POST /suno/fetch` with `{"ids": [...]}` for several.
-A finished Responses result contains the lyrics and a gateway link to each song's audio.
+Clients poll `GET /suno/fetch/{task_id}` for one task, or send `POST /suno/fetch` with `{"ids": [...]}` for several. A completed single-task response replaces Suno audio, cover, and video links with signed gateway links. The plugin recognizes Suno's `clipId` and `cld2*Url` clip fields. A finished Responses result contains the lyrics and a gateway link to each song's audio.
 
 ## Billing
 
