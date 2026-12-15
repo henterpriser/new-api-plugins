@@ -50,9 +50,21 @@ curl https://your-gateway.example/suno/submit/music \
 
 网关会从该账号已完成的上传任务中解析 clip ID，客户端无需复制或编造上游 ID。
 
+## 翻唱人声录音
+
+要根据人声录音生成一首新歌，请使用 ACE 翻唱模式。OpenLux 支持直接把公开音频 URL 放入 `cover_clip_id`，无需先创建上传任务。这会生成新的翻唱歌曲，不是从指定时间点续写。
+
+```bash
+export CYNO_API_KEY='***'
+python3 examples/suno_upload_example.py 'https://media.example.com/my-voice.mp3' \
+  --mode cover --prompt 'Soulful pop, warm piano, expressive lead vocal' --vocals
+```
+
+示例会设置 `mv: "acemusic-v1.1"`，并将该 URL 作为 `cover_clip_id`。ACE 定价与其他模型不同，也可能因渠道而异，生成前请检查已配置价格。
+
 请在同一兼容渠道启用 `suno_uploads` 和 `suno_music`。此接口只支持 URL 导入，不接受 multipart 文件上传。
 
-完整的提交、轮询和续写流程见 [Python 示例](../../../examples/suno_upload_example.py)。通过 `python3 -m pip install requests` 安装依赖。
+翻唱和续写示例见 [Python 示例](../../../examples/suno_upload_example.py)。通过 `python3 -m pip install requests` 安装依赖。
 
 ## 示例
 
