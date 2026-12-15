@@ -38,11 +38,23 @@ jobs:
 
       - name: Compile all plugins and verify index.json
         working-directory: new-api-plugins/tools/pluginindex
-        run: go run . check ../..
+        run: go run -mod=mod . check ../..
 
       - name: Test plugin behavior
         working-directory: new-api-plugins/tools/pluginindex
-        run: go test ./...
+        run: go test -mod=mod ./...
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Test Suno upload and continuation
+        working-directory: new-api-plugins
+        run: node --test tests/suno-upload.test.mjs
+
+      - name: Test Python upload example
+        working-directory: new-api-plugins
+        run: python3 -m unittest discover -s tests -p 'test_suno_upload_example.py' -v
 
       - name: Published versions are immutable
         if: github.event_name == 'pull_request'
