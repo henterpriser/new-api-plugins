@@ -54,25 +54,7 @@ class SampleFlowTests(unittest.TestCase):
         self.assertEqual(payload['mv'], 'acemusic-v1.1')
         self.assertEqual(payload['gpt_description_prompt'], args.prompt)
         self.assertNotIn('continue_clip_id', payload)
-        self.assertNotIn('task', payload)
-
-    def test_cover_mode_uses_audio_url_with_ace_without_an_upload_task(self):
-        args = self.args()
-        args.mode = 'cover'
-        args.prompt = 'A soulful pop arrangement with warm piano and expressive vocals'
-        session = FakeSession([
-            {"code":"success", "data":"task_cover"},
-            {"code":"success", "data":{"status":"SUCCESS", "data":[{"clipId":"cover-result"}]}},
-        ])
-        result, exit_code = module.run(session, args)
-        self.assertEqual(exit_code, 0)
-        self.assertEqual(len(session.calls), 2)
-        self.assertEqual(session.calls[0][1], module.BASE_URL + '/suno/submit/music')
-        payload = session.calls[0][2]
-        self.assertEqual(payload['cover_clip_id'], args.url)
-        self.assertEqual(payload['mv'], 'acemusic-v1.1')
-        self.assertEqual(payload['gpt_description_prompt'], args.prompt)
-        self.assertNotIn('continue_clip_id', payload)
+        self.assertNotIn('continue_from_task_id', payload)
         self.assertNotIn('task', payload)
 
     def test_import_then_continue_with_gateway_task_id_and_print_final_json(self):

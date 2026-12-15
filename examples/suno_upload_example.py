@@ -92,10 +92,12 @@ def main():
     parser.add_argument("--name", default="Reference audio")
     parser.add_argument("--title", default="Continuation")
     parser.add_argument("--tags", default="ambient electronic")
-    parser.add_argument("--prompt", default="[Instrumental]")
+    parser.add_argument("--prompt", help="Arrangement description in cover mode; lyrics or instructions in continue mode")
     parser.add_argument("--vocals", action="store_true")
     parser.add_argument("--wait", type=int, default=600, help="Seconds to wait per task")
     args = parser.parse_args()
+    if args.prompt is None:
+        args.prompt = "Create a new arrangement based on the reference recording" if args.mode == "cover" else "[Instrumental]"
     if args.mode == "continue" and (args.continue_at is None or not math.isfinite(args.continue_at) or args.continue_at < 0):
         parser.error("--continue-at is required in continue mode and must be finite and nonnegative")
     if args.wait <= 0:
