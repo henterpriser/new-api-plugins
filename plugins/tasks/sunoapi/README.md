@@ -51,9 +51,21 @@ curl https://your-gateway.example/suno/submit/music \
 
 The gateway resolves the clip ID from the completed, account-owned upload task; clients don't need to copy or invent the provider clip ID.
 
+## Cover a voice recording
+
+For a new song based on a voice recording, use ACE cover mode. OpenLux accepts a public audio URL directly in `cover_clip_id`; this path does not first create an upload task. It creates a new cover, rather than continuing from a timestamp.
+
+```bash
+export CYNO_API_KEY='***'
+python3 examples/suno_upload_example.py 'https://media.example.com/my-voice.mp3' \
+  --mode cover --prompt 'Soulful pop, warm piano, expressive lead vocal' --vocals
+```
+
+The example submits `mv: "acemusic-v1.1"` and uses the URL as `cover_clip_id`. ACE pricing differs by model and can differ by channel; check your configured rate before creating a song.
+
 On a compatible channel, enable both `suno_uploads` and `suno_music` so continuation can use the same channel. This route imports by URL; it does not accept multipart file uploads.
 
-See the [Python example](../../../examples/suno_upload_example.py) for the full submit, poll, and continue flow. Install its dependency with `python3 -m pip install requests`.
+See the [Python example](../../../examples/suno_upload_example.py) for cover and continuation modes. Install its dependency with `python3 -m pip install requests`.
 
 ## Example
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Import public HTTPS audio, then extend it on Cyno. Requires SunoAPI 1.1.3."""
+"""Cover a voice recording or extend it from a timestamp on Cyno."""
 import argparse
 import json
 import math
@@ -12,6 +12,7 @@ import requests
 
 BASE_URL = "https://api.cyno.ir"
 MV = "chirp-v6"
+COVER_MV = "acemusic-v1.1"
 
 
 def call(session, method, path, payload=None):
@@ -56,6 +57,16 @@ def poll(session, task_id, phase, timeout):
 
 
 def run(session, args):
+    if args.mode == "cover":
+        generation_id = submit(session, "/suno/submit/music", {
+            "gpt_description_prompt": args.prompt,
+            "cover_clip_id": args.url,
+            "mv": COVER_MV,
+            "make_instrumental": not args.vocals,
+        })
+        generation = poll(session, generation_id, "Cover generation", args.wait)
+        return generation, 0 if generation["data"]["status"] == "SUCCESS" else 1
+
     upload_id = submit(session, "/suno/uploads/audio", {"url": args.url, "name": args.name, "timeout": 90})
     upload = poll(session, upload_id, "Import", args.wait)
     if upload["data"]["status"] != "SUCCESS":
@@ -76,16 +87,21 @@ def run(session, args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("url", help="Direct public HTTPS URL to an audio file you can use")
-    parser.add_argument("--continue-at", required=True, type=float, help="Position in seconds within the source audio")
+    parser.add_argument("--mode", choices=("continue", "cover"), default="continue", help="continue from a timestamp or make a new ACE cover")
+    parser.add_argument("--continue-at", type=float, help="Position in seconds within the source audio (continue mode)")
     parser.add_argument("--name", default="Reference audio")
     parser.add_argument("--title", default="Continuation")
     parser.add_argument("--tags", default="ambient electronic")
-    parser.add_argument("--prompt", default="[Instrumental]")
+    parser.add_argument("--prompt", help="Arrangement description in cover mode; lyrics or instructions in continue mode")
     parser.add_argument("--vocals", action="store_true")
     parser.add_argument("--wait", type=int, default=600, help="Seconds to wait per task")
     args = parser.parse_args()
-    if not math.isfinite(args.continue_at) or args.continue_at < 0 or args.wait <= 0:
-        parser.error("--continue-at must be finite and nonnegative; --wait must be positive")
+    if args.prompt is None:
+        args.prompt = "Create a new arrangement based on the reference recording" if args.mode == "cover" else "[Instrumental]"
+    if args.mode == "continue" and (args.continue_at is None or not math.isfinite(args.continue_at) or args.continue_at < 0):
+        parser.error("--continue-at is required in continue mode and must be finite and nonnegative")
+    if args.wait <= 0:
+        parser.error("--wait must be positive")
     key = os.environ.get("CYNO_API_KEY")
     if not key:
         parser.error("set CYNO_API_KEY to your Cyno inference API key")
