@@ -3,7 +3,7 @@ locale: zh-CN
 ---
 # SunoAPI
 
-通过你自己部署的 [SunoAPI](https://github.com/Suno-API/Suno-API) 服务生成歌曲和歌词。
+通过你部署的 [SunoAPI](https://github.com/Suno-API/Suno-API) 服务生成歌曲、歌词并导入音频。
 
 ## 渠道设置
 
@@ -18,16 +18,41 @@ locale: zh-CN
 | --- | --- | --- |
 | `POST /suno/submit/music` | 根据描述或你写好的歌词生成歌曲。 | `suno_music` |
 | `POST /suno/submit/lyrics` | 根据提示词生成歌词。 | `suno_lyrics` |
-| `POST /v1/responses` | 通过 Responses API 生成歌曲或歌词，支持流式、同步等待和后台三种调用方式。输入的文字会作为歌曲描述或歌词提示词。 | `suno_music`、`suno_lyrics` |
+| `POST /suno/uploads/audio` | 导入上游可公开访问的 HTTPS 音频 URL，返回异步上传任务 ID。 | `suno_uploads` |
+| `POST /v1/responses` | 通过 Responses API 生成歌曲或歌词，支持流式、同步和后台调用。 | `suno_music`、`suno_lyrics` |
 
-客户端可通过 `GET /suno/fetch/{task_id}` 查询单个任务，也可通过 `POST /suno/fetch` 并发送 `{"ids": [...]}` 批量查询。单任务完成后，插件会将 Suno 返回的音频、封面和视频链接替换为网关签名链接，并识别 `clipId` 和 `cld2*Url` 字段。Responses 完成后会返回歌词及每首歌的网关音频链接。
+通过 `GET /suno/fetch/{task_id}` 查询单个任务，或用 `POST /suno/fetch` 和 `{"ids":[...]}` 批量查询。上传任务成功后会在结果中返回 `clipId`。将该网关任务 ID 作为 `continue_from_task_id`，并设置 `task: "upload_extend"`，即可续写；网关会验证任务归属并解析 `clipId`。续写可能返回两首歌。
+
+音频 URL 必须能被上游公开访问。网关只会把 URL 转发给 Suno，不会下载文件。`name` 为必填描述；`timeout` 可选，默认 90 秒，范围为 1–300 秒。
 
 ## 计费
 
-- “生成歌曲或歌词单价”按生成的条数计费。
-- “生成歌曲或歌词”可以给歌曲和歌词分别定价。
+歌曲和歌词请求分别预扣 2 和 1 个 `clips`，完成后按上游实际返回条数结算。音频导入单独按 `uploads` 计费：任务成功后结算 1 个上传单位。请在 `suno_uploads` 模型配置上传单价；失败的上传不会按成功上传结算。
 
-提交时，歌曲请求按 2 条预扣，歌词请求按 1 条预扣。任务完成后，按 SunoAPI 实际返回的条数结算。
+## 示例：导入并续写音频
+
+```bash
+# 导入一个上游可以公开访问的音频文件
+curl https://your-gateway.example/suno/uploads/audio \
+  -H "Authorization: Bearer ***" \
+  -H "Content-Type: application/json" \
+  -d '{"url":"https://media.example.com/reference.mp3","name":"参考音频","timeout":90}'
+```
+
+返回的 `data` 是网关任务 ID。等任务状态变为 `SUCCESS` 后，使用同一个网关任务 ID 续写：
+
+```bash
+curl https://your-gateway.example/suno/submit/music \
+  -H "Authorization: Bearer ***" \
+  -H "Content-Type: application/json" \
+  -d '{"task":"upload_extend","continue_from_task_id":"task_...","continue_at":18,"mv":"chirp-v6","prompt":"Continue with a new instrumental section","title":"续写","tags":"ambient electronic","make_instrumental":true}'
+```
+
+网关会从该账号已完成的上传任务中解析 clip ID，客户端无需复制或编造上游 ID。
+
+请在同一兼容渠道启用 `suno_uploads` 和 `suno_music`。此接口只支持 URL 导入，不接受 multipart 文件上传。
+
+完整的提交、轮询和续写流程见 [Python 示例](../../../examples/suno_upload_example.py)。通过 `python3 -m pip install requests` 安装依赖。
 
 ## 示例
 
